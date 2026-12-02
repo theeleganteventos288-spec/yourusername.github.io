@@ -1,581 +1,844 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Elegant Eventos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f2">
+  <meta name="description" content="The Elegant Eventos — thoughtfully curated luxury weddings and bespoke celebrations in Udaipur, Rajasthan.">
+  <title>The Elegant Eventos | Luxury Weddings & Bespoke Celebrations</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
-<style>
-body {
-    margin: 0;
-    font-family: 'Cormorant Garamond', serif;
-    background:
-    url('https://png.pngtree.com/png-clipart/20221019/original/pngtree-gold-line-border-png-image_8709452.png'),
-    #fffaf6;
+  <style>
+    :root {
+      --ivory: #fbf8f2;
+      --paper: #fffdf9;
+      --champagne: #e8dcc8;
+      --gold: #b49a70;
+      --gold-deep: #92764f;
+      --ink: #39332c;
+      --muted: #756d62;
+      --line: rgba(180, 154, 112, .32);
+      --shadow: 0 18px 55px rgba(65, 51, 33, .08);
+      --serif: "Playfair Display", Georgia, serif;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
 
-background-size: 600px;
-background-repeat: repeat;
-background-position: center;
-    color: #4a3f36;
-    scroll-behavior: smooth;
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    body.locked { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
 
-/* HEADER */
-header {
-    background: #f7f1e6;
-    text-align: center;
-    padding: 25px;
-}
-
-header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 44px;
-    margin: 0;
-    color: #bfa07f;
-    text-shadow: 1px 1px 3px rgba(255, 215, 180, 0.4);
-}
-
-header p {
-    color: #6e5e4c;
-}
-
-/* NAVBAR */
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    background: #fff8f2;
-    padding: 15px;
-    border-bottom: 2px solid #bfa07f;
-}
-
-nav a {
-    text-decoration: none;
-    color: #4a3f36;
-    font-weight: 500;
-}
-
-nav a:hover {
-    color: #bfa07f;
-}
-
-/* HERO */
-.hero {
-    height: 70vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #fff5e6;
-    position: relative;
-
-    background-size: cover;
-    background-position: center;
-    transition: background-image 1s ease-in-out;
-}
-   
-
-.hero::after {
-    content:'';
-    position:absolute;
-    width:100%;
-    height:100%;
-    top:0; left:0;
-    background: rgba(255,235,200,0.25);
-    pointer-events:none;
-}
-
-.hero h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 36px; /* smaller line as requested */
-    text-shadow: 2px 2px 8px rgba(255, 215, 180, 0.5);
-}
-
-/* SECTIONS */
-.section {
-    padding: 50px 20px;
-    max-width: 900px;
-    margin: auto;
-}
-
-.section h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    margin-bottom: 10px; /* smaller line */
-    text-align:center;
-    color:#4a3f36;
-    position:relative;
-}
-
-.section h2::after {
-    content:'';
-    position:absolute;
-    width:50px;
-    height:3px;
-    background:#bfa07f;
-    left:50%;
-    transform:translateX(-50%);
-    bottom:-10px;
-}
-
-.section h3 {
-    margin-top:30px;
-    color:#4a3f36;
-}
-
-.section p {
-    line-height:1.8;
-}
-
-/* SERVICES MORE POPUP */
-#moreServicesContent {
-    display:none;
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    max-width:500px;
-    box-shadow:0 8px 30px rgba(191,160,127,0.25);
-    z-index:1000;
-    overflow-y:auto;
-    max-height:80vh;
-}
-
-#moreServicesContent h4 {
-    margin-top:15px;
-    margin-bottom:5px;
-}
-
-#moreServicesContent p {
-    margin-bottom:10px;
-}
-
-#overlay {
-    display:none;
-    position:fixed;
-    top:0; left:0;
-    width:100%; height:100%;
-    background: rgba(0,0,0,0.4);
-    z-index:999;
-}
-
-/* EXPERTISE */
-#expertise {
-    background: linear-gradient(135deg, #fffaf6, #fff4e8);
-    padding:60px 20px;
-    border-radius:20px;
-}
-
-#expertise .grid {
-    display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
-    gap:25px;
-    margin-top:30px;
-}
-
-#expertise .card {
-    background: linear-gradient(135deg,#fff8f2,#fdf6f0);
-    border-radius:20px;
-    padding:30px 20px;
-    box-shadow:0 8px 30px rgba(191,160,127,0.15);
-    text-align:center;
-    transition: all 0.4s ease;
-    position:relative;
-}
-
-#expertise .card::before {
-    content:'';
-    position:absolute;
-    inset:0;
-    background: linear-gradient(
-        145deg,
-        rgba(255,255,255,0.95),
-        rgba(250,243,232,0.65)
-    );
-    border: 1px solid rgba(191,160,127,0.25);
-    border-radius:20px;
-    z-index:0;
-}
-
-#expertise .card h3, #expertise .card p {
-    position:relative;
-    z-index:1;
-}
-
-#expertise .card:hover {
-    box-shadow:0 12px 40px rgba(191,160,127,0.25),0 0 15px rgba(255,215,180,0.3);
-    transform: translateY(-3px);
-}
-
-/* CONTACT */
-.contact-info {
-    text-align:center;
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-}
-
-.contact-info p {
-    margin: 8px 0;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: 0.8px;
-}
-
-.contact-info .social-icons img {
-    width:30px;
-    margin:10px;
-}
-
-/* WHATSAPP */
-.whatsapp img {
-    width:50px;
-    border-radius:50%;
-}
-    /* GALLERY */
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.gallery-grid img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 18px;
-    cursor: pointer;
-    transition: all 0.4s ease;
-    box-shadow: 0 15px 35px rgba(191,160,127,0.25);
-}
-
-.gallery-grid img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 20px 50px rgba(191,160,127,0.35);
-}
-
-/* LIGHTBOX */
-.lightbox {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.9);
-}
-
-.lightbox img {
-    display: block;
-    max-width: 85%;
-    max-height: 80%;
-    margin: 5% auto;
-    border-radius: 10px;
-}
-
-.lightbox span {
-    position: absolute;
-    top: 20px;
-    right: 40px;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
-}
-@media (max-width: 768px) {
-
-    header h1 {
-        font-size: 28px;
+    .announcement {
+      padding: 8px 16px;
+      text-align: center;
+      background: #41392f;
+      color: #f8f1e6;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: relative;
+      z-index: 20;
+      background: rgba(251, 248, 242, .96);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      width: min(1240px, calc(100% - 56px));
+      min-height: 100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: clamp(23px, 3vw, 34px);
+      letter-spacing: .015em;
+      color: var(--gold-deep);
+    }
+    .brand-tag {
+      margin-top: 8px;
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .main-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
+    .main-nav a {
+      position: relative;
+      padding: 8px 0;
+      color: #51493f;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 2px;
+      width: 0; height: 1px;
+      background: var(--gold-deep);
+      transition: width .25s ease;
+    }
+    .main-nav a:hover { color: var(--gold-deep); }
+    .main-nav a:hover::after { width: 100%; }
+    .nav-cta, .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 21px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-deep);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+      cursor: pointer;
+    }
+    .nav-cta:hover, .button:hover {
+      background: var(--gold-deep);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 9px 12px;
+      color: var(--ink);
+      cursor: pointer;
     }
 
     .hero {
-        height: 50vh;
-        padding: 20px;
+      position: relative;
+      min-height: min(760px, 78vw);
+      height: 690px;
+      max-height: 82vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #76685a;
+      isolation: isolate;
     }
-
-    .hero h2 {
-        font-size: 22px;
+    .hero-slides, .hero-slide, .hero-shade { position: absolute; inset: 0; }
+    .hero-slides { z-index: -2; }
+    .hero-slide {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      opacity: 0;
+      transform: scale(1.035);
+      transition: opacity 1.15s ease, transform 5s ease;
     }
-
-    nav {
-        flex-wrap: wrap;
-        gap: 15px;
+    .hero-slide.active { opacity: 1; transform: scale(1); }
+    .hero-shade {
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(24,20,16,.55), rgba(24,20,16,.18) 62%, rgba(24,20,16,.12)),
+                  linear-gradient(0deg, rgba(24,20,16,.24), transparent 55%);
     }
+    .hero-content {
+      width: min(900px, calc(100% - 40px));
+      padding: 70px 20px;
+      text-align: center;
+      color: #fffaf2;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 10px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 850px;
+      margin: 0 auto 22px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      text-shadow: 0 3px 24px rgba(0,0,0,.18);
+    }
+    .hero p {
+      max-width: 570px;
+      margin: 0 auto 32px;
+      font-family: var(--display);
+      font-size: clamp(20px, 2.5vw, 27px);
+      letter-spacing: .035em;
+    }
+    .button-light { border-color: rgba(255,255,255,.8); color: white; }
+    .button-light:hover { background: white; color: var(--ink); }
+    .slide-dots {
+      position: absolute;
+      bottom: 25px; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 9px;
+    }
+    .slide-dot {
+      width: 7px; height: 7px; padding: 0;
+      border: 1px solid white; border-radius: 50%;
+      background: transparent; cursor: pointer;
+    }
+    .slide-dot.active { background: white; }
 
+    .intro-strip {
+      padding: 25px 20px;
+      background: #f2eadf;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      color: var(--gold-deep);
+      font-family: var(--display);
+      font-size: 21px;
+      letter-spacing: .07em;
+    }
     .section {
-        padding: 40px 15px;
+      width: min(1120px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 105px 0;
+    }
+    .section-heading { max-width: 720px; margin: 0 auto 48px; text-align: center; }
+    .section-kicker {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--gold-deep);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .section-heading h2, .split-copy h2, .contact-copy h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 49px);
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .gold-rule {
+      display: block;
+      width: 54px; height: 1px;
+      margin: 22px auto;
+      background: var(--gold);
+    }
+    .section-heading p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 21px;
+      line-height: 1.55;
+    }
+    .about-layout, .founder-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(38px, 7vw, 90px);
+    }
+    .editorial-image {
+      position: relative;
+      padding: 0 18px 18px 0;
+    }
+    .editorial-image::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: 0; bottom: 0;
+      width: 78%; height: 78%;
+      border: 1px solid var(--gold);
+    }
+    .editorial-image img {
+      width: 100%; height: 490px;
+      object-fit: cover;
+      background: #e8dfd2;
+    }
+    .split-copy h2 { margin-bottom: 22px; }
+    .split-copy p { color: var(--muted); margin: 0 0 16px; }
+    .signature {
+      margin-top: 24px;
+      color: var(--gold-deep);
+      font-family: var(--display);
+      font-size: 27px;
+      font-style: italic;
+    }
+    .founder-section { background: #f2ece3; }
+    .founder-section .section { padding-top: 100px; padding-bottom: 100px; }
+    .founder-layout { grid-template-columns: .85fr 1.15fr; }
+    .founder-photo {
+      width: 100%; height: 500px;
+      object-fit: cover;
+      background: #e3d8c9;
+    }
+    .founder-note {
+      padding: 34px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 21px;
     }
 
-    .section h2 {
-        font-size: 26px;
+    .services-section { background: var(--paper); }
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 50px;
+      border-top: 1px solid var(--line);
+    }
+    .service-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-number {
+      padding-top: 3px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 23px;
+    }
+    .service-row h3 {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+    }
+    .service-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .other-services {
+      margin-top: 38px;
+      padding: 28px;
+      background: #f5efe6;
+      text-align: center;
+    }
+    .other-services h3 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+    }
+    .service-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .service-tags span {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      color: #65594a;
+      font-size: 11px;
+      letter-spacing: .06em;
     }
 
-    .section p {
-        font-size: 15px;
+    .why-section { background: #eee5d9; }
+    .why-inner { width: min(950px, calc(100% - 56px)); margin: auto; padding: 82px 0; text-align: center; }
+    .why-inner p {
+      max-width: 800px;
+      margin: 24px auto 0;
+      color: #665d52;
+      font-family: var(--display);
+      font-size: 23px;
+      line-height: 1.6;
     }
 
-    /* SERVICES TEXT */
-    #services p {
-        font-size: 14px;
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
-
-    /* EXPERTISE GRID */
-    #expertise .grid {
-        grid-template-columns: 1fr;
+    .expertise-card {
+      position: relative;
+      min-height: 245px;
+      padding: 34px 28px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffefa, #f4eee5);
+      border: 1px solid rgba(180,154,112,.38);
+      box-shadow: 0 10px 30px rgba(65,51,33,.045);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
+    .expertise-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .expertise-card .card-index {
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 26px;
+    }
+    .expertise-card h3 {
+      margin: 22px 0 10px;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+    }
+    .expertise-card p { margin: 0; color: var(--muted); font-size: 13px; }
 
-    /* GALLERY */
+    .gallery-section { background: #f2ece3; }
     .gallery-grid {
-        grid-template-columns: 1fr;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      min-height: 270px;
+      padding: 0;
+      border: 0;
+      background: #e2d7c8;
+      cursor: zoom-in;
+    }
+    .gallery-item:nth-child(3n + 2) { margin-top: 34px; }
+    .gallery-item img {
+      width: 100%; height: 100%; min-height: 270px;
+      object-fit: cover;
+      transition: transform .65s ease, filter .4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.055); filter: brightness(.92); }
+    .gallery-caption {
+      margin-top: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 20px;
     }
 
-    .gallery-grid img {
-        height: 220px;
+    .contact-section { background: #40382f; color: #f8f2e9; }
+    .contact-section .section { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .contact-copy h2 { color: #fffaf2; }
+    .contact-copy .section-kicker { color: #d8c19a; }
+    .contact-copy p { max-width: 470px; color: #d6cfc4; }
+    .contact-details {
+      padding: 34px;
+      border: 1px solid rgba(232,220,200,.35);
+    }
+    .contact-label {
+      margin: 0 0 6px;
+      color: #cbb58e;
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .contact-value {
+      margin: 0 0 23px;
+      color: #fffaf2;
+      font-family: var(--display);
+      font-size: 23px;
+      overflow-wrap: anywhere;
+    }
+    .contact-value a:hover { color: #dfc99f; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .social-links a {
+      padding: 9px 14px;
+      border: 1px solid rgba(232,220,200,.45);
+      color: #f8f2e9;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .social-links a:hover { background: #f8f2e9; color: #40382f; }
+    .footer {
+      padding: 23px 20px;
+      background: #332d26;
+      color: #cfc4b4;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .12em;
     }
 
-    /* POPUP */
-    #moreServicesContent {
-        width: 90%;
-        padding: 20px;
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      display: none; align-items: center; justify-content: center;
+      padding: 40px 20px;
+      background: rgba(20,17,14,.94);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1100px, 92vw);
+      max-height: 84vh;
+      object-fit: contain;
+      box-shadow: 0 15px 60px rgba(0,0,0,.35);
+    }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 28px;
+      border: 0; background: transparent; color: white;
+      font-size: 38px; cursor: pointer;
     }
 
-}
-</style>
+    @media (max-width: 900px) {
+      .header-inner { width: min(100% - 36px, 1240px); min-height: 84px; }
+      .main-nav { gap: 15px; }
+      .main-nav a { font-size: 9px; }
+      .nav-cta { display: none; }
+      .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-section .section { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .announcement { font-size: 8px; letter-spacing: .14em; }
+      .header-inner { min-height: 76px; }
+      .brand-name { font-size: 25px; }
+      .brand-tag { font-size: 7px; letter-spacing: .16em; }
+      .menu-toggle { display: inline-block; }
+      .main-nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 8px 25px 18px;
+        background: var(--ivory); border-bottom: 1px solid var(--line);
+      }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 12px 0; font-size: 10px; border-bottom: 1px solid rgba(180,154,112,.15); }
+      .hero { height: 610px; min-height: 560px; max-height: 78vh; }
+      .hero h1 { font-size: clamp(39px, 12vw, 58px); }
+      .hero p { font-size: 20px; }
+      .section { width: calc(100% - 38px); padding: 76px 0; }
+      .section-heading { margin-bottom: 34px; }
+      .about-layout, .founder-layout, .contact-section .section { grid-template-columns: 1fr; gap: 35px; }
+      .editorial-image img, .founder-photo { height: 360px; }
+      .founder-layout .founder-photo { order: 2; }
+      .founder-layout .split-copy { order: 1; }
+      .services-list { grid-template-columns: 1fr; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .expertise-card { min-height: 0; padding: 27px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .gallery-item, .gallery-item img { min-height: 190px; }
+      .gallery-item:nth-child(3n + 2) { margin-top: 0; }
+      .gallery-item:nth-child(even) { margin-top: 22px; }
+      .why-inner { width: calc(100% - 38px); padding: 68px 0; }
+      .why-inner p { font-size: 20px; }
+      .contact-section .section { padding: 75px 0; }
+      .contact-details { padding: 25px; }
+      .contact-value { font-size: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <div class="announcement">Udaipur · Rajasthan · Curating celebrations since 2020</div>
 
-<header>
-<h1>The Elegant Eventos</h1>
-<p>Curating Luxury Weddings & Bespoke Experiences</p>
-</header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="The Elegant Eventos home">
+        <span class="brand-name">The Elegant Eventos</span>
+        <span class="brand-tag">Weddings · Celebrations · Experiences</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">Menu</button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#founder">Founder</a>
+        <a href="#services">Services</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#gallery">Our Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Plan your celebration</a>
+    </div>
+  </header>
 
-<nav>
-<a href="#about">About</a>
-<a href="#founder">Founder</a>
-<a href="#services">Services</a>
-<a href="#expertise">Expertise</a>
-<a href="#contact">Contact</a>
-</nav>
+  <main>
+    <section class="hero" id="home" aria-label="Featured celebrations">
+      <div class="hero-slides" id="heroSlides">
+        <!-- These paths follow the folder structure in your original code.
+             If your photos are stored elsewhere, only update the paths below. -->
+        <img class="hero-slide active" src="admin/admin/hero1.jpg" alt="A beautifully styled wedding celebration" fetchpriority="high">
+        <img class="hero-slide" src="admin/admin/hero2.jpg" alt="Luxury wedding décor" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero3.jpg" alt="A destination wedding celebration" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero4.jpg" alt="Elegant wedding details" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero5.jpg" alt="A curated wedding setting" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero6.jpg" alt="A memorable celebration" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero7.jpg" alt="Wedding décor and flowers" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero8.jpg" alt="A wedding venue" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero9.jpg" alt="A celebration designed with care" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero10.jpg" alt="A luxury event" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero11.jpg" alt="Wedding styling" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero12.jpg" alt="A bespoke celebration" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero13.jpg" alt="A wedding moment" loading="lazy">
+        <img class="hero-slide" src="admin/admin/hero14.jpg" alt="An elegant event setting" loading="lazy">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="eyebrow">Thoughtfully planned · Beautifully remembered</span>
+        <h1>Celebrations, Curated with Elegance</h1>
+        <p>Luxury weddings and bespoke experiences, shaped around your story.</p>
+        <a class="button button-light" href="#contact">Begin your story</a>
+      </div>
+      <div class="slide-dots" id="slideDots" aria-label="Choose a hero image"></div>
+    </section>
 
-<div class="hero">
-<h2>Designing Timeless Indian Weddings with Elegance</h2>
-</div>
+    <div class="intro-strip">A considered approach to celebrations that stay with you.</div>
 
-<!-- ABOUT -->
-<div class="section" id="about">
-<h2>About Elegant Eventos</h2>
-<p>At Elegant Eventos, we craft experiences that are timeless, refined, and deeply personal. Established in 2020, our journey has been defined by a passion for transforming celebrations into unforgettable stories.</p>
-<p>With a portfolio of 60+ meticulously curated events, we specialize in luxury wedding planning while also designing bespoke bachelorette soirées, birthday celebrations, baby showers, and corporate gatherings. Every event we create is a seamless blend of elegance, creativity, and precision — thoughtfully tailored to reflect the unique vision of our clients.</p>
-<p>From conceptualisation to flawless execution, we offer end-to-end event planning services, ensuring every detail — from décor aesthetics to guest experience — is handled with sophistication and care. Our strength lies in our eye for detail, strong vendor collaborations, and the ability to turn even the smallest ideas into grand, immersive experiences.</p>
-<p>At Elegant Eventos, we don’t just plan events — we design moments that linger long after the celebration ends.</p>
-</div>
+    <section class="section" id="about">
+      <div class="about-layout">
+        <div class="editorial-image">
+          <img src="img1.jpg" alt="A celebration curated by The Elegant Eventos" loading="lazy">
+        </div>
+        <div class="split-copy">
+          <span class="section-kicker">A little about us</span>
+          <h2>Every celebration has a story. We make it unforgettable.</h2>
+          <span class="gold-rule" style="margin-left:0"></span>
+          <p>Established in 2020 in the royal city of Udaipur, The Elegant Eventos creates celebrations that feel personal, effortless and beautifully considered.</p>
+          <p>With over 60 curated events, our work spans luxury weddings, destination celebrations and intimate occasions. We bring creative direction, thoughtful planning and trusted coordination together to make every detail feel just right.</p>
+          <p>From the first idea to the final farewell, we believe the experience should be as memorable as the celebration itself.</p>
+        </div>
+      </div>
+    </section>
 
-<!-- FOUNDER -->
-<div class="section" id="founder">
-<h2>About the Founder</h2>
-<p>I’m Kapil Navedia, founder of Elegant Eventos, based in the royal city of Udaipur, Rajasthan — a destination synonymous with grandeur and timeless celebrations.</p>
-<p>What began in 2020 as a vision driven by passion has today evolved into a journey of creativity, growth, and meaningful connections. Over the years, I’ve had the privilege of working on diverse celebrations, gaining invaluable experience and the trust of wonderful clients.</p>
-<p>My approach is simple — every event is personal. I believe in understanding each client’s story and translating it into an experience that feels effortless, elegant, and truly unforgettable. With a hands-on approach and a keen eye for detail, I ensure that every celebration carries a signature touch of sophistication.</p>
-<p>For me, success is measured not just by beautifully executed events, but by the smiles, emotions, and memories we create along the way.</p>
-</div>
+    <section class="founder-section" id="founder">
+      <div class="section">
+        <div class="founder-layout">
+          <img class="founder-photo" src="img2.jpg" alt="The Elegant Eventos founder" loading="lazy">
+          <div class="split-copy">
+            <span class="section-kicker">The person behind the details</span>
+            <h2>A personal vision, brought to life.</h2>
+            <span class="gold-rule" style="margin-left:0"></span>
+            <p>Founded by Kapil Navedia, The Elegant Eventos began in 2020 with a simple belief: every celebration deserves to feel truly personal.</p>
+            <p>Based in Udaipur, Kapil brings a hands-on approach to every event, combining thoughtful design, careful coordination and a close understanding of each client's vision.</p>
+            <p>For us, the finest celebrations are not only beautiful to look at — they are meaningful to experience.</p>
+            <div class="signature">Kapil Navedia</div>
+            <div class="founder-note">Founder, The Elegant Eventos</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- SERVICES -->
-<div class="section" id="services">
-<h2>Event Planning</h2>
+    <section class="services-section" id="services">
+      <div class="section">
+        <div class="section-heading">
+          <span class="section-kicker">What we do</span>
+          <h2>Thoughtful planning. Beautifully executed.</h2>
+          <span class="gold-rule"></span>
+          <p>From the big picture to the smallest finishing touch, we bring every element together with care.</p>
+        </div>
+        <div class="services-list">
+          <article class="service-row">
+            <span class="service-number">01</span>
+            <div><h3>Wedding Planning</h3><p>End-to-end planning, timelines, ceremony flow and on-ground coordination.</p></div>
+          </article>
+          <article class="service-row">
+            <span class="service-number">02</span>
+            <div><h3>Destination Weddings</h3><p>Venue guidance, guest travel, stays, hospitality and destination logistics.</p></div>
+          </article>
+          <article class="service-row">
+            <span class="service-number">03</span>
+            <div><h3>Concept & Décor</h3><p>Creative direction, themes, styling and thoughtful details that bring your vision to life.</p></div>
+          </article>
+          <article class="service-row">
+            <span class="service-number">04</span>
+            <div><h3>Vendor & Budget Management</h3><p>Trusted vendor coordination, budget planning and smooth communication.</p></div>
+          </article>
+          <article class="service-row">
+            <span class="service-number">05</span>
+            <div><h3>Guest Experience</h3><p>RSVPs, welcome kits, accommodation, transport and personalised guest care.</p></div>
+          </article>
+          <article class="service-row">
+            <span class="service-number">06</span>
+            <div><h3>Wedding Celebrations</h3><p>Mehndi, haldi, sangeet, entertainment, pre-wedding events and receptions.</p></div>
+          </article>
+        </div>
+        <div class="other-services">
+          <h3>More moments worth celebrating</h3>
+          <div class="service-tags">
+            <span>Birthdays</span><span>Bachelorette Parties</span><span>Baby Showers</span>
+            <span>Anniversaries</span><span>Corporate Events</span><span>Social Gatherings</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h3>Wedding Planning</h3>
-<p>
-Full-service wedding planning & end-to-end coordination<br>
-Destination wedding planning & logistics<br>
-Concept creation, decor & theme design<br>
-Venue selection & booking assistance<br>
-Vendor management (photographers, videographers, caterers, makeup artists, entertainers, etc.)<br>
-Budget planning & cost management<br>
-Guest management (RSVPs, hospitality, welcome kits)<br>
-Travel & accommodation arrangements for guests<br>
-Invitation design & wedding stationery coordination<br>
-Bridal & groom styling coordination (outfits, makeup, grooming)<br>
-Entertainment planning (DJ, live artists, performances)<br>
-Wedding rituals & ceremony planning (timeline, traditions, flow)<br>
-Mehndi, Haldi, Sangeet & pre-wedding function planning<br>
-Pre-wedding shoot planning & execution<br>
-Luxury experiences & curated guest activities<br>
-Logistics & transportation management<br>
-Wedding day timeline creation & execution<br>
-On-ground team management & troubleshooting<br>
-Day-of coordination for seamless execution<br>
-Post-wedding services (reception planning, gifting, wrap-up)
-</p>
+    <section class="why-section" id="why-hire">
+      <div class="why-inner">
+        <span class="section-kicker">The Elegant difference</span>
+        <div class="section-heading" style="margin-bottom:0">
+          <h2>Why celebrate with us?</h2>
+          <span class="gold-rule"></span>
+        </div>
+        <p>Because your celebration should feel like you. We listen closely, plan thoughtfully and bring together the right people and details to create an experience that feels seamless, distinctive and full of meaning — so you can be present for every moment.</p>
+      </div>
+    </section>
 
-<h3><a href="#" onclick="openServices()">More Services</a></h3>
-</div>
+    <section class="section" id="expertise">
+      <div class="section-heading">
+        <span class="section-kicker">What we bring together</span>
+        <h2>Our Expertise</h2>
+        <span class="gold-rule"></span>
+        <p>The details behind a celebration that feels effortless.</p>
+      </div>
+      <div class="expertise-grid">
+        <article class="expertise-card"><span class="card-index">01</span><h3>Creative Direction</h3><p>Distinctive concepts, thoughtful styling and visual details that bring your celebration to life.</p></article>
+        <article class="expertise-card"><span class="card-index">02</span><h3>Destination Weddings</h3><p>Careful coordination of venues, travel, stays and the many moving parts of a destination event.</p></article>
+        <article class="expertise-card"><span class="card-index">03</span><h3>Vendor Management</h3><p>A coordinated team of trusted professionals working together towards your vision.</p></article>
+        <article class="expertise-card"><span class="card-index">04</span><h3>Hospitality & Transport</h3><p>Welcoming guest experiences, accommodation and smooth transportation throughout.</p></article>
+        <article class="expertise-card"><span class="card-index">05</span><h3>Budget Planning</h3><p>Clear planning and considered choices to make the most of your celebration budget.</p></article>
+        <article class="expertise-card"><span class="card-index">06</span><h3>Seamless Execution</h3><p>Timelines, on-ground coordination and attentive support from start to finish.</p></article>
+      </div>
+    </section>
 
-<!-- MORE SERVICES POPUP -->
-<div id="overlay" onclick="closeServices()"></div>
-<div id="moreServicesContent">
-<h4>Birthday Parties 🎂</h4>
-<p>From intimate celebrations to grand themed parties, we create fun-filled experiences tailored to every age. We handle décor, entertainment, and planning to make every birthday truly memorable.</p>
+    <section class="gallery-section" id="gallery">
+      <div class="section">
+        <div class="section-heading">
+          <span class="section-kicker">A glimpse of our celebrations</span>
+          <h2>Our Work</h2>
+          <span class="gold-rule"></span>
+          <p>Little details. Big feelings. Beautifully brought together.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img1.jpg" alt="Celebration photograph 1" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img2.jpg" alt="Celebration photograph 2" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img3.jpg" alt="Celebration photograph 3" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img4.jpg" alt="Celebration photograph 4" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img5.jpg" alt="Celebration photograph 5" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img6.jpg" alt="Celebration photograph 6" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img7.jpg" alt="Celebration photograph 7" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img9.jpg" alt="Celebration photograph 8" loading="lazy"></button>
+          <button class="gallery-item" type="button" aria-label="View celebration photograph"><img src="img10.jpg" alt="Celebration photograph 9" loading="lazy"></button>
+        </div>
+        <p class="gallery-caption">Your moments, thoughtfully made memorable.</p>
+      </div>
+    </section>
 
-<h4>Corporate Events 🏢</h4>
-<p>Professional and well-curated events designed to reflect your brand identity and goals. From conferences to team events, we ensure seamless execution with a premium touch.</p>
+    <section class="contact-section" id="contact">
+      <div class="section">
+        <div class="contact-copy">
+          <span class="section-kicker">Let's create something meaningful</span>
+          <h2>Your celebration begins with a conversation.</h2>
+          <span class="gold-rule" style="margin-left:0;background:#cbb58e"></span>
+          <p>Tell us what you're dreaming of. We'd love to hear your ideas and help bring them to life.</p>
+          <a class="button button-light" href="https://wa.me/917014941806" target="_blank" rel="noopener">Chat with our team</a>
+        </div>
+        <div class="contact-details">
+          <p class="contact-label">Call us</p>
+          <p class="contact-value"><a href="tel:+917014941806">+91 70149 41806</a><br><a href="tel:+919509106607">+91 95091 06607</a></p>
+          <p class="contact-label">Visit us</p>
+          <p class="contact-value">10/11 Navedia Bhawan, Paneri Upwan,<br>Fatehpura, Udaipur, Rajasthan 313001</p>
+          <p class="contact-label">Follow our work</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/the_eleganteventos" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/share/18TipK6Eqx/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://wa.me/917014941806" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<h4>Bachelorette Parties 💃</h4>
-<p>Stylish, fun, and unforgettable celebrations planned with personalized themes and experiences. From décor to activities, we create the perfect vibe for a bride-to-be’s special moments.</p>
+  <footer class="footer">© <span id="year"></span> THE ELEGANT EVENTOS · UDAIPUR, RAJASTHAN</footer>
 
-<h4>Baby Showers 👶</h4>
-<p>Elegant and heartwarming celebrations to welcome new beginnings with your loved ones. We design beautiful setups and manage every detail for a stress-free experience.</p>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+    <img id="lightboxImage" src="" alt="Enlarged celebration photograph">
+  </div>
 
-<h4>Anniversaries ❤️</h4>
-<p>Celebrate love milestones with thoughtfully curated themes and romantic setups. From intimate dinners to grand celebrations, we make every moment special.</p>
+  <script>
+    // Hero slideshow: waits until each next image is loaded before displaying it.
+    const heroImages = Array.from(document.querySelectorAll(".hero-slide"));
+    const dotsContainer = document.getElementById("slideDots");
+    let currentSlide = 0;
+    let slideTimer;
 
-<h4>Social Gatherings 🥂</h4>
-<p>Be it private parties or festive get-togethers, we bring people together beautifully. Our team ensures smooth planning, stylish décor, and a lively atmosphere.</p>
+    heroImages.forEach((image, index) => {
+      const dot = document.createElement("button");
+      dot.className = "slide-dot" + (index === 0 ? " active" : "");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show slide " + (index + 1));
+      dot.addEventListener("click", () => showSlide(index));
+      dotsContainer.appendChild(dot);
+    });
 
-<button onclick="closeServices()">Close</button>
-</div>
+    const slideDots = Array.from(dotsContainer.querySelectorAll(".slide-dot"));
 
-<!-- WHY HIRE US -->
-<div class="section" id="why-hire">
-<h2>Why Hire Us as Your Wedding Planner?</h2>
-<p>We turn your vision into a beautifully curated celebration, handling every detail with precision and care. From concept to execution, our team ensures a seamless and stress-free experience for you and your family. With strong vendor networks and creative expertise, we deliver designs that are elegant, unique, and memorable. We focus on personalization, making every wedding a true reflection of your story. Our commitment to quality, timelines, and flawless execution sets us apart. With us, you don’t just plan a wedding—you experience it. ✨</p>
-</div>
+    function showSlide(index) {
+      const nextImage = heroImages[index];
+      const display = () => {
+        heroImages[currentSlide].classList.remove("active");
+        slideDots[currentSlide].classList.remove("active");
+        currentSlide = index;
+        nextImage.classList.add("active");
+        slideDots[currentSlide].classList.add("active");
+      };
 
-<!-- EXPERTISE -->
-<div class="section" id="expertise">
-<h2>Our Expertise</h2>
-<div class="grid">
-<div class="card">
-<h3>Music & Entertainment</h3>
-<p>From live artists to DJs and curated performances, we create unforgettable entertainment experiences full of energy.</p>
-</div>
-<div class="card">
-<h3>Destination Weddings</h3>
-<p>We design and execute breathtaking destination weddings, managing everything from travel to venue styling.</p>
-</div>
-<div class="card">
-<h3>Vendor Management</h3>
-<p>With our trusted vendor network, we ensure seamless execution of décor, catering, and all services.</p>
-</div>
-<div class="card">
-<h3>Hospitality & Transport</h3>
-<p>We manage guest stays, welcome experiences, and smooth transportation throughout the celebration.</p>
-</div>
-<div class="card">
-<h3>Budget Management</h3>
-<p>We help you plan smartly, keeping your wedding within budget while delivering a luxurious experience.</p>
-</div>
-<div class="card">
-<h3>Wedding Planning</h3>
-<p>End-to-end planning from concept to execution, ensuring a stress-free and beautifully curated wedding.</p>
-</div>
-</div>
-</div>
-   
-<!-- GALLERY -->
-<div class="section" id="gallery">
-<h2>Our Work</h2>
+      if (nextImage.complete && nextImage.naturalWidth > 0) {
+        display();
+      } else {
+        nextImage.addEventListener("load", display, { once: true });
+        nextImage.addEventListener("error", () => {
+          // Skip a missing image and continue the slideshow rather than showing a broken frame.
+          const nextIndex = (index + 1) % heroImages.length;
+          window.setTimeout(() => showSlide(nextIndex), 300);
+        }, { once: true });
+      }
+      window.clearInterval(slideTimer);
+      slideTimer = window.setInterval(() => {
+        const nextIndex = (currentSlide + 1) % heroImages.length;
+        showSlide(nextIndex);
+      }, 3000);
+    }
 
-<p style="text-align:center; color:#7a6a58;">
-A glimpse of our beautifully curated celebrations
-</p>
+    // Start the slideshow after the first hero image is ready.
+    if (heroImages.length > 1) {
+      heroImages[0].addEventListener("error", () => {
+        heroImages[0].style.display = "none";
+      }, { once: true });
+      slideTimer = window.setInterval(() => {
+        showSlide((currentSlide + 1) % heroImages.length);
+      }, 3000);
+    }
 
-<div class="gallery-grid">
+    // Mobile navigation.
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "Close" : "Menu";
+    });
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "Menu";
+      });
+    });
 
-<img src="img1.jpg" onclick="openLightbox(this)">
-<img src="img2.jpg" onclick="openLightbox(this)">
-<img src="img3.jpg" onclick="openLightbox(this)">
-<img src="img4.jpg" onclick="openLightbox(this)">
-<img src="img5.jpg" onclick="openLightbox(this)">
-<img src="img6.jpg" onclick="openLightbox(this)">
-<img src="img7.jpg" onclick="openLightbox(this)">
-<img src="img9.jpg" onclick="openLightbox(this)">
-<img src="img10.jpg" onclick="openLightbox(this)">
+    // Gallery lightbox.
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const image = item.querySelector("img");
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        document.body.classList.add("locked");
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.classList.remove("locked");
+      lightboxImage.src = "";
+    }
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeLightbox();
+    });
 
-</div>
-</div>
-
-</div>
-
-</div>
-<!-- CONTACT -->
-<div class="section contact-info" id="contact">
-<h2>Contact</h2>
-<p class="phone-numbers">Phone: 7014941806 | 9509106607</p>
-<p>Address: 10/11 Navedia Bhawan, Paneri Upwan, Fatehpura, Udaipur, Rajasthan, 313001</p>
-
-<div class="social-icons">
-<a href="https://www.facebook.com/share/18TipK6Eqx/?mibextid=wwXIfr" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
-<a href="https://www.instagram.com/the_eleganteventos" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
-<a href="https://wa.me/917014941806" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
-</div>
-</div>
-   
-
-<script>
-function openServices() {
-    document.getElementById('moreServicesContent').style.display='block';
-    document.getElementById('overlay').style.display='block';
-}
-function closeServices() {
-    document.getElementById('moreServicesContent').style.display='none';
-    document.getElementById('overlay').style.display='none';
-}
-</script>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox">
-<span onclick="closeLightbox()">&times;</span>
-<img id="lightbox-img">
-</div>
-
-<script>
-function openLightbox(img) {
-    document.getElementById("lightbox").style.display = "block";
-    document.getElementById("lightbox-img").src = img.src;
-}
-function closeLightbox() {
-    document.getElementById("lightbox").style.display = "none";
-}
-</script>
-
-<script>
-window.onload = function () {
-
-const images = [
-    "admin/admin/hero1.jpg",
-    "admin/admin/hero2.jpg",
-    "admin/admin/hero3.jpg",
-    "admin/admin/hero4.jpg",
-    "admin/admin/hero5.jpg",
-    "admin/admin/hero6.jpg",
-    "admin/admin/hero7.jpg",
-    "admin/admin/hero8.jpg",
-    "admin/admin/hero9.jpg",
-    "admin/admin/hero10.jpg",
-    "admin/admin/hero11.jpg",
-    "admin/admin/hero12.jpg",
-    "admin/admin/hero13.jpg",
-    "admin/admin/hero14.jpg"
-];
-
-let i = 0;
-const hero = document.querySelector(".hero");
-
-function changeBackground() {
-    hero.style.backgroundImage = "url('" + images[i] + "')";
-    i = (i + 1) % images.length;
-}
-
-hero.style.backgroundImage = "url('hero1.jpg')";
-changeBackground();
-setInterval(changeBackground, 4000);
-
-};
-</script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
